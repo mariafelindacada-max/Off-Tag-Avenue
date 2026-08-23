@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Off-Tag Avenue | Thrift & Pre-Loved Finds</title>
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #d9534f;
+            --light: #f8f9fa;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: #333;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background-color: #ffffff;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 2px solid var(--border);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+
+        header p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .fb-link-btn {
+            display: inline-block;
+            background-color: #1877f2;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background-color 0.2s;
+        }
+
+        .fb-link-btn:hover {
+            background-color: #145dbf;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .admin-panel {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 2.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .admin-panel h2 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .btn-submit:hover {
+            background-color: #333;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-meta {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .product-actions {
+            margin-top: auto;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-buy {
+            background-color: #1877f2;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding: 0.53rem;
+            border-radius: 4px;
+            flex-grow: 1;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Off-Tag Avenue</h1>
+        <p>Curated Thrift & Pre-Loved Streetwear Finds</p>
+        <a href="https://facebook.com/offtagavenue" target="_blank" class="fb-link-btn">Visit Off-Tag Avenue on Facebook</a>
+    </header>
+
+    <div class="container">
+        <!-- Add/Edit Product Panel -->
+        <div class="admin-panel">
+            <h2>Add New Item to Inventory</h2>
+            <form id="product-form">
+                <div class="form-group">
+                    <label>Item Name</label>
+                    <input type="text" id="item-title" placeholder="e.g., Oversized Graphic Tee" required>
+                </div>
+                <div class="form-group">
+                    <label>Size / Condition</label>
+                    <input type="text" id="item-meta" placeholder="e.g., Size: Large | Condition: 9.5/10" required>
+                </div>
+                <div class="form-group">
+                    <label>Price (₱)</label>
+                    <input type="number" id="item-price" placeholder="e.g., 280" required>
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="url" id="item-image" placeholder="Paste photo link here" required>
+                </div>
+                <button type="submit" class="btn-submit">Post to Shop</button>
+            </form>
+        </div>
+
+        <!-- Catalog Display -->
+        <h2 class="section-title">Latest Dropped Items</h2>
+        <div class="product-grid" id="product-grid"></div>
+    </div>
+
+    <script>
+        // Inventory state backed by localStorage
+        let inventory = JSON.parse(localStorage.getItem('offtag_inventory')) || [
+            {
+                id: 1,
+                title: "Vintage Track Jacket",
+                meta: "Size: Large | Condition: 9/10",
+                price: "350",
+                image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=400&q=80"
+            }
+        ];
+
+        const form = document.getElementById('product-form');
+        const grid = document.getElementById('product-grid');
+
+        function renderProducts() {
+            grid.innerHTML = '';
+            inventory.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}" onerror="this.src='https://via.placeholder.com/250?text=Off-Tag+Avenue'">
+                    <div class="product-info">
+                        <div class="product-title">${item.title}</div>
+                        <div class="product-meta">${item.meta}</div>
+                        <div class="product-price">₱${item.price}</div>
+                        <div class="product-actions">
+                            <a href="https://m.me/offtagavenue" target="_blank" class="btn-buy">Mine via Messenger</a>
+                            <button class="btn-delete" onclick="deleteItem(${index})">Delete</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            localStorage.setItem('offtag_inventory', JSON.stringify(inventory));
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newItem = {
+                id: Date.now(),
+                title: document.getElementById('item-title').value,
+                meta: document.getElementById('item-meta').value,
+                price: document.getElementById('item-price').value,
+                image: document.getElementById('item-image').value
+            };
+            inventory.unshift(newItem);
+            renderProducts();
+            form.reset();
+        });
+
+        function deleteItem(index) {
+            inventory.splice(index, 1);
+            renderProducts();
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
